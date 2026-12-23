@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "walkforward-referee"
+version = "0.1.0"
+description = "Does the best result of a parameter sweep hold up on data it was never fitted to?"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Chris Coleman" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+keywords = ["backtesting", "walk-forward", "overfitting", "model-selection", "evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Demo = "https://hepteract.com/demo/"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+plot = ["matplotlib>=3.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wfreferee"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["examples"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY", "RUF"]
