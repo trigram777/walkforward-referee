@@ -16,11 +16,11 @@ There is an [interactive demo](https://hepteract.com/demo/) of the same arithmet
 
 ## A worked example, ending in "no"
 
-[`examples/ma_crossover.py`](examples/ma_crossover.py) tunes a moving-average crossover: long while
+[`examples/ma_crossover.py`](https://github.com/trigram777/walkforward-referee/blob/main/examples/ma_crossover.py) tunes a moving-average crossover: long while
 the fast average is above the slow one, short otherwise. It tries 720 pairs of averages on 750
 sessions of synthetic prices. The prices are a random walk, so **no setting has an edge**.
 
-![Left: a heatmap of the mean score of every setting, nearly all above zero, with the best one circled. Right: that setting's cumulative score climbs in sample, while the walk-forward line over the same sessions ends where it began.](docs/ma_crossover.png)
+![Left: a heatmap of the mean score of every setting, nearly all above zero, with the best one circled. Right: that setting's cumulative score climbs in sample, while the walk-forward line over the same sessions ends where it began.](https://raw.githubusercontent.com/trigram777/walkforward-referee/main/docs/ma_crossover.png)
 
 The sweep looks encouraging anyway: nearly every setting is above zero, and the best is 7 and 35
 sessions. Read back on the last 500 sessions, that setting makes 0.059% a session. Choosing each
@@ -54,7 +54,7 @@ both the in-sample and walk-forward t.
 
 ## How often is the referee right?
 
-[`examples/calibration.py`](examples/calibration.py) runs the same sweep on 4,000 synthetic
+[`examples/calibration.py`](https://github.com/trigram777/walkforward-referee/blob/main/examples/calibration.py) runs the same sweep on 4,000 synthetic
 worlds where the answer is known, 1,000 for each row. In the first row every pass is a mistake. In the
 others a real trend of increasing strength is planted, and every pass is correct.
 
@@ -130,7 +130,7 @@ print(find_lookahead(position, data, grid, reach=-1))
 **Check the decision as well as the score.** A score rightly holds its own session's outcome, so the
 first line can't tell when the decision peeked at that outcome too. The second can: `position` is the
 part of your rule that decides, and `reach=-1` says that it may use only the sessions before its own.
-[`tests/test_examples.py`](tests/test_examples.py) checks the toy rule both ways.
+[`tests/test_examples.py`](https://github.com/trigram777/walkforward-referee/blob/main/tests/test_examples.py) checks the toy rule both ways.
 
 If an outcome takes `h` more sessions to arrive, pass `reach=h`. The data is a NumPy array whose last
 row is the last session; for anything else, pass `change(data, session)`, which returns a copy with

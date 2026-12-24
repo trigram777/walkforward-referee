@@ -1,0 +1,24 @@
+# Pushing a tag v1.2.3 publishes version 1.2.3 to PyPI, by trusted publishing: no token is stored.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: The tag is the version in pyproject.toml
+        run: test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+      - run: uv run --locked pytest
+      - run: uv build
+      - run: uv publish --trusted-publishing always

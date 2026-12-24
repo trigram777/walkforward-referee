@@ -21,6 +21,7 @@ classifiers = [
 
 [project.urls]
 Demo = "https://hepteract.com/demo/"
+Source = "https://github.com/trigram777/walkforward-referee"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
