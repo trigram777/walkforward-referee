@@ -38,8 +38,8 @@ def prices(seed: int, trend: float = 0.0) -> np.ndarray:
     return 100 * np.exp(np.cumsum(0.01 * (noise + trend * drift)))
 
 
-def crossover(close: np.ndarray, fast: int, slow: int) -> np.ndarray:
-    """Percent return per session: long while the fast average is above the slow, else short.
+def position(close: np.ndarray, fast: int, slow: int) -> np.ndarray:
+    """Long (1) while the fast average is above the slow, else short (-1).
 
     The position for session t uses closes up to t - 1 only.
     """
@@ -49,9 +49,13 @@ def crossover(close: np.ndarray, fast: int, slow: int) -> np.ndarray:
         end = np.arange(WARMUP, len(close))
         return (total[end] - total[end - n]) / n
 
-    position = np.where(average(fast) > average(slow), 1.0, -1.0)
+    return np.where(average(fast) > average(slow), 1.0, -1.0)
+
+
+def crossover(close: np.ndarray, fast: int, slow: int) -> np.ndarray:
+    """Percent return per session of holding the position."""
     returns = close[WARMUP:] / close[WARMUP - 1 : -1] - 1
-    return 100 * position * returns
+    return 100 * position(close, fast, slow) * returns
 
 
 def example(seed: int = SEED, trend: float = 0.0) -> tuple[Panel, Report]:

@@ -99,6 +99,8 @@ print(report)
 report.holds_up, report.haircut, report.gain.t
 ```
 
+The arguments of `judge`:
+
 | argument | meaning | default |
 |---|---|---|
 | `baseline` | a setting on the grid, or a series of scores | a score of 0 |
@@ -112,12 +114,33 @@ The report also gives, for each series, the median, Sharpe ratio (per session, n
 share of positive sessions, the maximum drawdown (`max dd`), and the drawdown if every losing
 session came back to back (`worst dd`), which doesn't depend on the order luck dealt.
 
+## Does the rule see the future?
+
+If a session's score uses information from after the decision, every figure above is wrong and looks
+excellent. `find_lookahead` tests the rule itself: it changes the later data, and demands that the
+earlier scores don't move.
+
+```python
+from wfreferee import find_lookahead
+
+print(find_lookahead(rule, data, grid))
+print(find_lookahead(position, data, grid, reach=-1))
+```
+
+**Check the decision as well as the score.** A score rightly holds its own session's outcome, so the
+first line can't tell when the decision peeked at that outcome too. The second can: `position` is the
+part of your rule that decides, and `reach=-1` says that it may use only the sessions before its own.
+[`tests/test_examples.py`](tests/test_examples.py) checks the toy rule both ways.
+
+If an outcome takes `h` more sessions to arrive, pass `reach=h`. The data is a NumPy array whose last
+row is the last session; for anything else, pass `change(data, session)`, which returns a copy with
+everything from that session on altered.
+
 ## What it can't tell you
 
-- **Whether your rule sees the future.** If a session's score uses information from after the
-  decision, every figure here is wrong and looks excellent. Test the rule itself: change the later
-  data and check that earlier scores don't move, as
-  [`tests/test_examples.py`](tests/test_examples.py) does.
+- **That there is no lookahead at all.** The check changes the data from 10 sessions by default
+  (`cuts`), so a peek that happens on few sessions can slip through. Nor can it see a leak that is
+  already in the data, such as figures revised after the fact.
 - **How many sweeps you ran.** It accounts for the choice within one sweep. Referee ten ideas and
   report the best, and you have made an eleventh choice that it knows nothing about.
 - **Whether you chose the grid after seeing this data.** Walking forward doesn't undo that.
