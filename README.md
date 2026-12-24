@@ -80,7 +80,7 @@ daily noise.)
 Python 3.11 or later; NumPy is the only dependency.
 
 ```bash
-pip install git+https://github.com/trigram777/walkforward-referee
+pip install walkforward-referee
 ```
 
 ```python
